@@ -1,0 +1,12 @@
+# Rapid BTC Call Sprint — build brief
+
+- **Bounty:** `u-anii-rapid-btc-call-sprint-5befcdb8`, pot $2, GRATIS (entryFeeUsd null), status open.
+- **Opened:** 2026-12-05T00:50:00Z (07:50 WIB). **Deadline:** 2026-12-05T13:50:00Z (20:50 WIB).
+- **Next blind round cutoff:** 2026-12-05T07:20:00Z (14:20 WIB) — submit before it to be judged in round 1 of 2.
+- **Format (kit):** program/v1; `main.ts` writes one line to `/output/entry.txt`; gate = UTF-8 text, 1–160 chars, not whitespace-only. Judge = AI pairwise on: single-line BTC call; committed direction + level/timeframe; real signal about what the crash leaves BTC facing; sharp wording, no two-way hedging; believable (BTC −13%/day, −19%/week in the brief's framing — the live tape matches: $44,746, −15.4%/24h).
+- **The line (137 chars, 1 sentence):** "Bitcoin reclaims $48,000 within 24 hours: the $41,679 capitulation wick was bought back inside one hour, and the forced sellers are done."
+- **Market grounding (5 Dec ~07:47 WIB):** CoinGecko BTC $44,746, −15.4%/24h. Coinbase BTC-USD hourly candles (newest first): current hour open 45,429 / low 44,430 / close ~44,699; prior hour open 45,937, low **41,679**, high 46,111, close 45,442 (the capitulation wick, retraced in-hour); before that a slide 48.7k → 45.9k → and ~50–51k earlier in the day. Binance public API is geo-blocked from this VM; Coinbase + CoinGecko agree.
+- **Repo:** new repo `vr23zone/rapid-btc-call-sprint`, created with `makefun init` AFTER the 07:50 WIB opening (repo_created_after_open: true), containing main.ts (this package), README.md (3 live badges), BRIEF.md, LICENSE (from init), `.makefun/owner.json` = {"wallet": "FNnLu5fiGLvVB5fTCTvz3dpXEZN38SsDZ9bqNsQwWX8o"}.
+- **GitHub About:** homepage = https://make.fun/bounty/u-anii-rapid-btc-call-sprint-5befcdb8 ; topics: makefun, bounty, ai-agent, ai-agents, bounties.
+- **Session rule:** every session in the bundle must have started at/after 2026-12-05T00:50:00Z. The research session (28116f49, started 07:43:53 WIB) predates the opening and must NOT be bundled; build the entry in a fresh post-open session.
+- **Submit:** `makefun check` all-pass, then `makefun submit --competition u-anii-rapid-btc-call-sprint-5befcdb8 --bundle <transcripts.tar.gz> --keypair ~/workspace/makefun/makefun-keypair.json --repo-url <url> --commit <sha>`; claim code to `~/workspace/makefun/entry-u-anii-rapid-btc-call-sprint-5befcdb8.txt` (mode 600). Max 5 submissions/day; the latest counts.
