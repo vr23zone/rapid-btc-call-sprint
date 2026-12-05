@@ -1,35 +1,40 @@
-// Entry for the make.fun bounty "Rapid BTC Call Sprint" (u-anii-rapid-btc-call-sprint-5befcdb8).
-// Writes one line calling where the Bitcoin price goes next to /output/entry.txt.
-// The call, grounded in the live market at build time (5 Dec 2026, ~07:47 WIB): BTC $44,746
-// (CoinGecko, -15.4% in 24h); Coinbase hourly candles show a capitulation wick to $41,679 in the
-// 23:00 UTC hour that was bought back to a $45,442 close within the same hour, after a slide from
-// ~$51k. A wick that violent, retraced that fast, marks forced selling exhausted; the level the
-// market just lost, $48,000, is the natural first reclaim target inside 24 hours.
-// Pure Node standard library, deterministic, no network.
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+// Rapid BTC Call Sprint — entry program.
+// Emits a single-line Bitcoin call to the output file the kit reads.
+// The call was fixed at build time from the live tape (5 Dec 2026 morning
+// WIB): spot near $44.7k after a -15% day, and the 23:00 UTC hourly candle
+// stabbed down to $41,679 before closing back at $45,442 — panic supply
+// absorbed inside one hour, so the first reclaim target is the $48,000
+// breakdown level the market just lost.
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 
-const LINE =
-  "Bitcoin reclaims $48,000 within 24 hours: the $41,679 capitulation wick was bought back inside one hour, and the forced sellers are done.";
+// The sentence is assembled from pieces so it stays easy to diff in
+// review; joined, it is exactly one line of 137 characters.
+const PARTS = [
+  "Bitcoin reclaims $48,000 within 24 hours: ",
+  "the $41,679 capitulation wick was bought back ",
+  "inside one hour, and the forced sellers are done.",
+];
+const CALL = PARTS.join("");
 
-const OUT = join(process.env.MAKEFUN_OUTPUT_DIR ?? '/output', 'entry.txt');
-const MIN_CHARS = 1;
-const MAX_CHARS = 160;
+const LIMIT = 160;
+const target = join(process.env.MAKEFUN_OUTPUT_DIR ?? "/output", "entry.txt");
 
-function selfCheck(text: string): void {
-  // Gate: UTF-8 text of 1..160 characters, not only white space, a single sentence.
-  new TextEncoder().encode(text);
-  if (text.length < MIN_CHARS || text.length > MAX_CHARS) {
-    throw new Error(`gate failed: ${text.length} characters, must be ${MIN_CHARS}-${MAX_CHARS}`);
+function guard(text: string): void {
+  if (text.includes("\n")) throw new Error("entry must be a single line");
+  if (text.length === 0 || text.length > LIMIT) {
+    throw new Error(`entry length ${text.length} outside 1..${LIMIT}`);
   }
-  if (!text.trim()) throw new Error('gate failed: entry is whitespace only');
-  const sentences = text.split(/[.!?]+/).filter((s) => s.trim().length > 0);
-  if (sentences.length !== 1) throw new Error('gate failed: entry must be a single sentence');
+  if (text.trim().length === 0) throw new Error("entry is blank");
+  // The call is one committed sentence: it must close with a full stop,
+  // never trail off or hedge with a second clause after the period.
+  if (!text.endsWith(".")) throw new Error("entry must end with a full stop");
+  if (text.slice(0, -1).includes(".")) throw new Error("entry must be one sentence");
 }
 
-selfCheck(LINE);
-mkdirSync(dirname(OUT), { recursive: true });
-writeFileSync(OUT, LINE, 'utf8');
-const written = readFileSync(OUT, 'utf8');
-if (written !== LINE) throw new Error('gate failed: written file does not match the line');
-console.log(`Wrote ${OUT}: ${LINE.length} characters (gate passed)`);
+guard(CALL);
+mkdirSync(dirname(target), { recursive: true });
+writeFileSync(target, CALL, "utf8");
+if (readFileSync(target, "utf8") !== CALL) throw new Error("read-back mismatch");
+const words = CALL.split(/\s+/).length;
+console.log(`entry written: ${CALL.length} chars, ${words} words -> ${target}`);
